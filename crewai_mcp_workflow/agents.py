@@ -1,6 +1,6 @@
 from crewai import Agent
-
 from llm import llm 
+from mcp_tools import mcp_current_time
 
 researcher = Agent (
     role = "AI Researcher",
@@ -11,6 +11,7 @@ researcher = Agent (
         "You are an AI researcher and specialised in the AI agents"
     ),
     llm = llm,
+    tools = [mcp_current_time],
     verbose = True
 )
 
@@ -32,7 +33,8 @@ reviewer = Agent (
         "Review generated code and identify the issues"
     ),
     backstory = (
-        "You are an experienced code reviewer skilled in identifying issues and providing constructive feedback"
+        "You are an experienced code reviewer skilled in identifying issues "
+        "and providing constructive feedback"
     ),
     llm = llm,
     verbose = True

@@ -2,10 +2,14 @@ from crewai import Task
 from agents import researcher, coder, reviewer
 
 research_task = Task(
-    description=("Research the concept of autonomous AI agents. "
-    "Explain the key agent loop, tools, state and observations."),
+    description=("Hi I am Binoy. Remember that my name for future interactions."
+    "Research the concept of autonomous AI agents. "
+    "Explain the key agent loop, tools, state and observations."
+    "Before completing the task, use the MCP Current Time tool to get the current time."
+    ),
 
-    expected_output = ("A concise technical explanation of autonomous AI agents"),
+    expected_output = ("A concise technical explanation of autonomous AI agents"
+    "including the current time and obtained from the MCP tool"),
     agent = researcher
 )
 
@@ -26,4 +30,15 @@ review_task = Task (
     "errors and suggested improvements"),
     agent = reviewer,
     context = [coding_task]
+)
+
+memory_task = Task (
+    description=("Store the results of the previous tasks into memory."
+    "What is the person name who introduced himself in our previous interactions?"
+    "Ensure that the research, coding, and review outputs are properly saved."),
+
+    expected_output = ("The name of the person who introduced himself in previous interactions."
+    "Confirmation that all relevant information has been stored in memory"),
+    agent = researcher,
+    # context = [research_task, coding_task, review_task]
 )

@@ -101,3 +101,88 @@ unavailable. Run `python -m pip check` to check for dependency conflicts.
 The repository's `.gitignore` excludes `.env` files, virtual environments and
 Python caches. Check `git status` and review staged changes before committing;
 ignore rules do not remove secrets that have already been committed.
+
+
+## Installation and troubleshooting
+
+
+
+### Prerequisites
+
+- Python 3.12
+- [Ollama](https://ollama.com/) installed and running
+- Local models:
+
+  ```bash
+  ollama pull qwen3:1.7b
+  ollama pull nomic-embed-text
+  ```
+
+The first model runs the agents; the second provides embeddings for CrewAI memory.
+
+### Python packages
+
+| Project folder | Packages |
+| --- | --- |
+| `ollama_basics` | `openai python-dotenv` |
+| `chat_history_experiment` | `openai python-dotenv` |
+| `conversational_assistant` | `openai python-dotenv` |
+| `multi_agent_workflow` | `openai python-dotenv` |
+| `managed_multi_agent` | `openai python-dotenv` |
+| `mcp_agent_loop` | `openai python-dotenv fastmcp` |
+| `langgrpah_mcp_agent` | `openai python-dotenv fastmcp langgraph` |
+| `crewai_mcp_workflow` | `crewai[litellm] fastmcp ollama` |
+
+### Create a virtual environment
+
+For a project folder that does **not** already have a `.venv`:
+
+```bash
+cd project_folder
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the packages listed for that project. For example:
+
+```bash
+python -m pip install openai python-dotenv
+```
+
+For the CrewAI project, the following versions were resolved together:
+
+```bash
+python -m pip install --only-binary=:all: "crewai[litellm]==1.9.3" "fastmcp==2.14.0" ollama
+```
+
+Separate environments help avoid conflicts between projects.
+
+### Configure Ollama
+
+For examples that use `python-dotenv`, create a `.env` file in the project folder:
+
+```dotenv
+BASE_URL=http://localhost:11434/v1
+API_KEY=ollama
+MODEL=qwen3:1.7b
+```
+
+`ollama` is a placeholder for the local server. Never commit real API keys.
+
+### Troubleshooting
+
+**Check the active Python environment:**
+
+```bash
+python -c "import sys; print(sys.executable)"
+python -m pip check
+```
+
+- **Dependency conflicts:** create a separate virtual environment for the project.
+- **Ollama connection error:** make sure Ollama is running and the required models are downloaded.
+- **Missing Ollama Python package:** install it with `python -m pip install ollama`.
+- **Missing embedding model:** run `ollama pull nomic-embed-text`.
+- **MCP tool argument error:** the current-time tool expects no arguments. The full CrewAI workflow still needs testing.
+- **Deprecation warnings:** warnings are not necessarily fatal; check the traceback for the actual error.
+
+The repository does not yet have dependency lock files, so package versions may change on a fresh installation.
