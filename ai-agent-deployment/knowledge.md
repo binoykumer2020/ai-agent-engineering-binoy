@@ -31,8 +31,19 @@ Reuse local ollama model
 Need to install 
 `pip install "fastapi[standard]" langchain langchain-ollama`
 
+To run the application 
+`fastapi dev main.py`
+
+
 As we need explicitly expose the Requests and Responses structure which builds an API contract between Agent and the Client 
 
-Our agent may be depend on Ollama, MCP, RAG, Db or any other services - but of one of the depenedencies is not ready then FastAPI process still can be alive but the actual AI service application is not going to be ready. 
+Our agent may be depend on Ollama, MCP, RAG, Db, Vector store or any other services - but of one of the depenedencies is not ready then FastAPI process still can be alive but the actual AI service application is not going to be ready. 
 
-So Liveness and Readiness concepts -- 
+So Liveness and Readiness ( Healthcheck) concepts -- 
+
+`pip install https`
+
+Application lifecycle 
+shut down and clean up resources 
+
+Yield is a dividning like - everuthing befoe yield is atrt up logic and after yield is shutdown logic
