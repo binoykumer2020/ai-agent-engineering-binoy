@@ -53,7 +53,29 @@ def research_agent(user_request):
                 "tool_name": tool_name
             })
 
-          
+# Create a research plan - but separating a plan is a good practice
+# Planner -> Reserach Plan -> Reserach agent - we can create another file 
+# only reason is adding a one and simple function
+
+def create_research_plan ( user_request):
+    response = chat(
+        model=MODEL,
+        messages=[
+            {
+                "role": "system",
+                "content": ("You are a research assistant. "
+                "Create a research plan for the following user request: " 
+                " Create a concise and ordered research plan for the user's research and "
+                "return only the numbered steps")
+            }, 
+
+            {
+                "role": "user",
+                "content": user_request
+            }
+        ]
+    )
+    return response.message.content
 
 
         
