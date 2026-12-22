@@ -22,3 +22,40 @@ The variable is available only in the current terminal session.
 
 The scripts also download result pages directly; individual websites can block
 those requests even when the search succeeds.
+
+
+Structure - A fundamental Agent loop 
+
+              USER
+               |
+           OLLMA / QWEN
+               |
+           Tool Decision
+        |---------------------|
+        SEARCH.               READ
+        |---------------------|
+                 |
+               RESULT
+
+
+### Question is how does the agent know what it needs to reserach?
+
+Something more systemetic - Before starting the research, LLM should create a simple research plan. 
+# Undrstand AI agents
+# Identify major use cases
+# Research benefits
+# Research limitations
+# Examine recent developments
+
+This will provide our agent a direction. 
+
+Remember that Plan is not a fixed workflow. We should not ponder
+Step 1 - Must call serach web
+STep 2 - must call read webpage
+Step 3 - must call .....
+
+Rather would like to have which tool?, which query? which source and when is enough?
+
+
+### Improvements - need a structured reserach notes and store the finding
+
